@@ -1,6 +1,9 @@
 /* ELORA compatibility and safety net. Loads before app.js.
-   1) Network and image requests that hang forever now give up after 8 seconds, so the page can fall back to products.csv and built-in photos instead of staying blank.
-   2) If the page still has not started after 15 seconds, or a script error happens, a small note shows the reason. Normal pages never see it. */
+   1) Network and image requests that hang forever give up after 8 seconds, so the page can fall
+      back to products.csv and the built-in photos instead of staying blank.
+   2) If the shop still has not drawn anything after 12 seconds, a small box shows the reason and
+      the browser version, so a screenshot from the phone says what went wrong.
+   Normal loads never see the box. */
 (function(){
   var lastErr='';
   try{
@@ -36,7 +39,10 @@
   window.addEventListener('error',function(e){lastErr=String(e&&e.message||'error')+' @'+String(e&&e.filename||'').split('/').pop()+':'+(e&&e.lineno||'');if(document.readyState!=='loading')note('ELORA error: '+lastErr)});
   window.addEventListener('unhandledrejection',function(e){lastErr='promise: '+String(e&&e.reason&&e.reason.message||e&&e.reason||'');});
   setTimeout(function(){
-    var nm=document.getElementById('name');
-    if(nm&&!nm.textContent){note('ELORA is still loading. '+(lastErr?('Reason: '+lastErr):'No error reported.')+' Please send this screenshot.')}
-  },15000);
+    try{
+      var ap=document.getElementById('app');
+      if(ap&&ap.innerHTML&&ap.innerHTML.length>200)return;
+      note('ELORA '+(window.ELORA_BUILD||'')+' did not start on this phone. '+(lastErr?('Reason: '+lastErr):'No error reported.')+' Browser: '+navigator.userAgent);
+    }catch(e){}
+  },12000);
 })();
