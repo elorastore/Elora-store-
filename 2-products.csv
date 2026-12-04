@@ -1,0 +1,53 @@
+type,id,title,category,price,old_price,image,options,description,available,value
+setting,name,,,,,,,,,ELORA
+setting,tagline,,,,,,,,,Made to Glow
+setting,whatsapp,,,,,,,,,201013437247
+setting,instagram,,,,,,,,,https://www.instagram.com/elorra_store
+setting,currency,,,,,,,,,EGP
+setting,accent,,,,,,,,,#623434
+setting,ship_note,,,,,,,,,"Shipping fee is confirmed when your order is placed, paid on delivery"
+setting,offers_title,,,,,,,,,Limited time offers
+setting,offers_badge,,,,,,,,,Limited time
+setting,offers_enabled,,,,,,,,,yes
+setting,vodafone_number,,,,,,,,,01013437247
+setting,vodafone_name,,,,,,,,,Lamia
+banner,1,ELORA,,,,,,,yes,logo
+banner,2,New collection,,,,hero.svg,,Soft shades for every day,yes,dots
+offer,1,"Buy 1 lip gloss + 1 blusher, get the highlighter free",,,,🎁,,Highlighter added automatically as a gift,yes,buy:Lip gloss,Blusher gift:3
+offer,2,"Buy lip gloss + blusher + highlighter, get free shipping",,,,🚚,,All three together = free shipping,yes,buy:Lip gloss,Blusher,Highlighter ship:free
+governorate,1,Cairo,,,,,,,yes,
+governorate,2,Giza,,,,,,,yes,
+governorate,3,Alexandria,,,,,,,yes,
+governorate,4,Qalyubia,,,,,,,yes,
+governorate,5,Sharqia,,,,,,,yes,
+governorate,6,Dakahlia,,,,,,,yes,
+governorate,7,Beheira,,,,,,,yes,
+governorate,8,Menoufia,,,,,,,yes,
+governorate,9,Gharbia,,,,,,,yes,
+governorate,10,Kafr El Sheikh,,,,,,,yes,
+governorate,11,Damietta,,,,,,,yes,
+governorate,12,Port Said,,,,,,,yes,
+governorate,13,Ismailia,,,,,,,yes,
+governorate,14,Suez,,,,,,,yes,
+governorate,15,North Sinai,,,,,,,yes,
+governorate,16,South Sinai,,,,,,,yes,
+governorate,17,Fayoum,,,,,,,yes,
+governorate,18,Beni Suef,,,,,,,yes,
+governorate,19,Minya,,,,,,,yes,
+governorate,20,Asyut,,,,,,,yes,
+governorate,21,Sohag,,,,,,,yes,
+governorate,22,Qena,,,,,,,yes,
+governorate,23,Luxor,,,,,,,yes,
+governorate,24,Aswan,,,,,,,yes,
+governorate,25,Red Sea,,,,,,,yes,
+governorate,26,New Valley,,,,,,,yes,
+governorate,27,Matrouh,,,,,,,yes,
+product,1,Pink pearl lip gloss,Lip gloss,140,,p-gloss-pink.svg,,Soft pink pearl shine,yes,
+product,2,Brownie bite lip gloss,Lip gloss,140,,p-gloss-brown.svg,,Warm brownie shine,yes,
+product,3,Cotton glow highlighter,Highlighter,120,,p-highlighter.svg,,Soft cotton-like glow,yes,
+product,4,Baby doll blusher,Blusher,180,,p-blusher.svg,,Soft pink baby-doll blush,yes,
+gallery,1,Pink pearl gloss,,,,look1.svg,,,yes,
+gallery,2,Brownie bite gloss,,,,look2.svg,,,yes,
+gallery,3,Cotton glow highlighter,,,,look3.svg,,,yes,
+gallery,4,Baby doll blusher,,,,look4.svg,,,yes,
+gallery,5,ELORA packaging,,,,hero.svg,,,yes,
