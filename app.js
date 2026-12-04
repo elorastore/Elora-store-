@@ -302,11 +302,22 @@ function startPoll(url){clearInterval(pollT);if(!url)return;
    applyRows(parseCSV(t)).then(realPatch).then(function(){boot();save();window.scrollTo(0,y)})
   }).catch(function(){})
  },60000)}
+function paint(txt){if(!txt||txt.indexOf('type')<0)return Promise.reject(0);
+ lastSig=csvSig(txt);
+ return applyRows(parseCSV(txt)).then(realPatch).then(function(){boot();save()})}
 function load(){var url=S.sheetCsvUrl||(D.sheetCsvUrl||'');
- var first=url?fetchCsv(url,true):Promise.reject();
- first.catch(function(){var fb=D.sheetCsvFallbackUrl;if(!fb)throw 0;return fetch(fb,{cache:'no-store'}).then(function(r){if(!r.ok)throw 0;return r.text()}).then(function(t){if(t.indexOf('type')<0)throw 0;return t})}).catch(function(){return fetch('products.csv',{cache:'no-store'}).then(function(r){return r.text()})})
- .then(function(txt){lastSig=csvSig(txt);return applyRows(parseCSV(txt))}).then(realPatch).then(function(){boot();save();startPoll(url)})
- .catch(function(){A.innerHTML='<p class="empty">Could not load products. Please refresh the page.</p>'})}
+ fetch('products.csv',{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).catch(function(){return ''})
+ .then(function(txt){return paint(txt).catch(function(){return applyRows([]).then(realPatch).then(function(){boot();save()})})})
+ .catch(function(){})
+ .then(function(){
+  if(!url){startPoll('');return}
+  return fetchCsv(url,false).then(function(txt){
+   if(!txt||txt.indexOf('type')<0)return;
+   if(csvSig(txt)===lastSig)return;
+   var y=window.pageYOffset;
+   return paint(txt).then(function(){window.scrollTo(0,y)});
+  }).catch(function(){}).then(function(){startPoll(url)})})
+ .catch(function(){if(!A.innerHTML)A.innerHTML='<p class="empty">Could not load products. Please refresh the page.</p>'})}
 $('menuBtn').onclick=function(){$('drawer').hidden=false};
 $('drawer').onclick=function(e){if(e.target.id==='drawer')$('drawer').hidden=true};
 $('searchBtn').onclick=function(){var b=$('sbar');b.hidden=!b.hidden;if(!b.hidden)$('q').focus()};
@@ -315,5 +326,5 @@ A.addEventListener('click',function(e){var a=e.target.closest?e.target.closest('
 window.addEventListener('hashchange',route);window.addEventListener('popstate',route);
 window.STORE=S;window.__elora={loadCsv:function(t){return applyRows(parseCSV(t)).then(realPatch).then(function(){boot()})},P:function(){return P},S:function(){return S},cart:function(){return cart}};
 S=Object.assign({},DEF,D);
-load();
+try{load()}catch(e){A.innerHTML='<p class="empty">Could not load products. Please refresh the page.</p>'}
 })();
